@@ -1,0 +1,42 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits"
+  ],
+  "timezone": "Asia/Jakarta",
+  "schedule": [
+    "* 5 * * 1"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* 5 * * 1"
+    ]
+  },
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 0,
+  "labels": [
+    "dependencies"
+  ],
+  "packageRules": [
+    {
+      "description": "Group GitHub Actions updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "github-actions",
+      "addLabels": [
+        "github_actions"
+      ]
+    },
+    {
+      "description": "Group Spring Boot updates",
+      "matchPackageNames": [
+        "org.springframework.boot{/,}**"
+      ],
+      "groupName": "spring-boot"
+    }
+  ]
+}
