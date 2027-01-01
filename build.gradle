@@ -31,10 +31,15 @@ dependencies {
     implementation('org.springframework.boot:spring-boot-starter-data-jpa')
     implementation('org.springframework.boot:spring-boot-starter-webflux')
     implementation("org.springframework.data:spring-data-envers")
-    implementation("com.fasterxml.jackson.core:jackson-annotations:2.23")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-hibernate5:2.23.1")
+    implementation('tools.jackson.datatype:jackson-datatype-hibernate7')
     runtimeOnly('com.h2database:h2')
     compileOnly('org.projectlombok:lombok')
+    annotationProcessor('org.projectlombok:lombok')
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation('io.projectreactor:reactor-test')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }

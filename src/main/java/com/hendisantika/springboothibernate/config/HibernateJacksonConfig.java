@@ -1,9 +1,9 @@
 package com.hendisantika.springboothibernate.config;
 
-import com.fasterxml.jackson.databind.Module;
-import com.fasterxml.jackson.datatype.hibernate5.Hibernate5Module;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import tools.jackson.databind.JacksonModule;
+import tools.jackson.datatype.hibernate7.Hibernate7Module;
 
 /**
  * Created by IntelliJ IDEA.
@@ -19,7 +19,7 @@ import org.springframework.context.annotation.Configuration;
 public class HibernateJacksonConfig {
 
     @Bean
-    public Module hibernateModule() {
-        return new Hibernate5Module();
+    public JacksonModule hibernateModule() {
+        return new Hibernate7Module();
     }
 }

@@ -1,11 +1,12 @@
 package com.hendisantika.springboothibernate.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.envers.Audited;
 
-import javax.persistence.Entity;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToOne;
 
 /**
  * Created by IntelliJ IDEA.
@@ -28,5 +29,6 @@ import javax.persistence.ManyToOne;
 public class Student extends BaseEntity {
     String name;
     @ManyToOne
+    @JsonIgnoreProperties("students")
     University university;
 }

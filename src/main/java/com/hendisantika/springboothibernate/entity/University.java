@@ -1,11 +1,12 @@
 package com.hendisantika.springboothibernate.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.envers.Audited;
 
-import javax.persistence.Entity;
-import javax.persistence.OneToMany;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -32,5 +33,7 @@ public class University extends BaseEntity {
     String city;
 
     @OneToMany(mappedBy = "university")
+    @Builder.Default
+    @JsonIgnoreProperties("university")
     Set<Student> students = new HashSet<>();
 }
